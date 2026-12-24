@@ -1,0 +1,780 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --cream: #fff8ec;
+  --burgundy: #702c43;
+  --dark-burgundy: #421d30;
+  --gold: #c5a15b;
+  --soft-gold: #dfc78f;
+  --dusty-rose: #ead8d2;
+  --text: #57434a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #eee5dd;
+}
+
+.invitation-page {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+}
+
+/* GOLD STAR DECORATIONS */
+
+.couple-section,
+.church-section,
+.reception-section,
+.countdown-section {
+  position: relative;
+}
+
+.page-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: var(--gold);
+  opacity: 0.78;
+  line-height: 1;
+  text-shadow: 0 2px 5px rgba(197, 161, 91, 0.15);
+}
+
+.star-one {
+  top: 9%;
+  left: 7%;
+  font-size: 17px;
+}
+
+.star-two {
+  top: 22%;
+  right: 8%;
+  font-size: 22px;
+}
+
+.star-three {
+  top: 48%;
+  left: 4%;
+  font-size: 19px;
+}
+
+.star-four {
+  right: 6%;
+  bottom: 19%;
+  font-size: 16px;
+}
+
+.star-five {
+  bottom: 7%;
+  left: 17%;
+  font-size: 13px;
+}
+
+.star-six {
+  top: 70%;
+  right: 18%;
+  font-size: 12px;
+}
+
+/* CONFETTI BURST - BELOW THE CROSS */
+
+.confetti-burst {
+  position: absolute;
+  top: 82px;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: var(--size);
+  height: calc(var(--size) * 1.7);
+  opacity: 0;
+  border-radius: 1px;
+  transform: translate(-50%, 0) scale(0);
+  animation: confetti-explosion 2.7s
+    cubic-bezier(0.15, 0.65, 0.3, 1)
+    var(--delay) forwards;
+  will-change: transform, opacity;
+}
+
+.confetti-piece-0 {
+  background: #c5a15b;
+}
+
+.confetti-piece-1 {
+  background: #e4c98e;
+  border-radius: 50%;
+}
+
+.confetti-piece-2 {
+  background: #9b6b43;
+}
+
+.confetti-piece-3 {
+  background: #f0dfb8;
+}
+
+@keyframes confetti-explosion {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0) rotate(0deg);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1) rotate(90deg);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        var(--dy)
+      )
+      rotate(var(--rotation))
+      scale(0.75);
+  }
+}
+
+/* COMMON STYLES */
+
+.couple-section,
+.reception-section {
+  padding: 42px 24px 48px;
+  background: var(--cream);
+}
+
+.top-cross {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 22px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.section-eyebrow {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 18px;
+  color: #8b7042;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 1.8;
+}
+
+.gold-divider {
+  width: 90px;
+  height: 1px;
+  margin: 25px auto;
+  background: var(--gold);
+}
+
+/* PAGE 1 - COUPLE INTRODUCTION */
+
+.couple-title,
+.closing-names {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 7vw, 48px);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.couple-title span,
+.closing-names span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.couple-subtitle {
+  position: relative;
+  z-index: 2;
+  margin: 14px 0 26px;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.couple-photo-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 9px;
+  border: 1px solid var(--soft-gold);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(80, 49, 46, 0.09);
+}
+
+.couple-photo {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  border-radius: 7px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.couple-blessing {
+  position: relative;
+  z-index: 2;
+  margin: 24px 0 0;
+  color: #806c62;
+  font-size: 19px;
+  font-style: italic;
+}
+
+/* PAGE 2 - CHURCH CEREMONY */
+
+.church-section {
+  padding: 42px 20px 48px;
+  background: #f5e9df;
+}
+
+.church-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.church-content .section-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 6vw, 37px);
+  font-weight: 400;
+}
+
+.church-details h3 {
+  margin: 0;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 500;
+}
+
+.church-content .location-text {
+  margin: 8px 0 5px;
+  color: #82604f;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.church-address {
+  margin: 0 0 22px;
+  color: #8b7770;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #8a7045;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.event-date strong {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 62px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.event-time {
+  margin: 18px 0 25px;
+  color: var(--burgundy);
+  font-size: 21px;
+  font-style: italic;
+}
+
+.church-photo-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 9px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(71, 40, 45, 0.10);
+}
+
+.church-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.church-photo-footer {
+  padding: 20px 10px 15px;
+}
+
+/* SHARED DIRECTIONS BUTTON */
+
+.directions-button {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: fit-content;
+  min-width: 205px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--burgundy);
+  color: #fffaf0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.directions-button:hover {
+  background: var(--dark-burgundy);
+  transform: translateY(-2px);
+}
+
+.directions-button span:first-child {
+  color: var(--soft-gold);
+  font-size: 17px;
+}
+
+.button-arrow {
+  color: var(--soft-gold);
+  font-size: 15px;
+}
+
+.venue-caption {
+  margin: 0 0 18px;
+  color: #8b7446;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  line-height: 1.8;
+}
+
+/* PAGE 3 - RECEPTION */
+
+.reception-section {
+  padding: 44px 20px 52px;
+}
+
+.reception-intro {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 12px;
+  color: #79666a;
+  font-size: 21px;
+  font-style: italic;
+}
+
+.reception-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(29px, 6vw, 39px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1.3;
+}
+
+.reception-location {
+  position: relative;
+  z-index: 2;
+  margin: 10px 0 0;
+  color: #76666a;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.reception-section .gold-divider {
+  position: relative;
+  z-index: 2;
+  margin: 26px auto 28px;
+}
+
+.venue-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 9px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(71, 40, 45, 0.10);
+}
+
+.venue-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.venue-card-content {
+  padding: 20px 10px 15px;
+}
+
+/* PAGE 4 - COUNTDOWN AND BLESSING */
+
+.countdown-section {
+  padding: 38px 20px;
+  background: var(--dusty-rose);
+}
+
+.closing-frame {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 35px 22px 38px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(145deg, #fffaf1, #f5e9df);
+  box-shadow: 0 10px 28px rgba(71, 40, 45, 0.10);
+}
+
+.closing-frame::before,
+.closing-frame::after {
+  position: absolute;
+  color: var(--gold);
+  font-size: 20px;
+  content: '✦';
+}
+
+.closing-frame::before {
+  top: 12px;
+  left: 13px;
+}
+
+.closing-frame::after {
+  right: 13px;
+  bottom: 12px;
+}
+
+.closing-top-ornament {
+  margin-bottom: 22px;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.closing-heading-row {
+  display: flex;
+  max-width: 460px;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin: 0 auto 25px;
+  text-align: left;
+}
+
+.closing-couple-photo {
+  width: 108px;
+  height: 126px;
+  flex-shrink: 0;
+  padding: 4px;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  background: #fff;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 5px 14px rgba(83, 39, 51, 0.13);
+}
+
+.closing-heading .section-eyebrow {
+  margin-bottom: 8px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.closing-heading h2 {
+  margin: 0;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 5vw, 31px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.countdown-intro {
+  margin: 25px 0 20px;
+  color: #78616a;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.countdown-grid {
+  display: grid;
+  max-width: 440px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin: 0 auto;
+}
+
+.countdown-item {
+  display: flex;
+  min-height: 91px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  background: linear-gradient(160deg, #fffdf8, #f1e3d4);
+  box-shadow: 0 4px 10px rgba(85, 43, 56, 0.07);
+}
+
+.countdown-item strong {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.countdown-item span {
+  margin-top: 5px;
+  color: #927344;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.closing-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 180px;
+  margin: 29px auto;
+  color: var(--gold);
+}
+
+.closing-divider::before,
+.closing-divider::after {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  content: '';
+}
+
+.bible-verse-card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 22px 18px;
+  border: 1px solid rgba(197, 161, 91, 0.65);
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.verse-cross {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+
+.bible-verse-card p {
+  margin: 12px 0;
+  color: #634452;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.bible-verse-card span {
+  color: #987344;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.closing-message {
+  max-width: 390px;
+  margin: 27px auto 24px;
+  color: #78616a;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.closing-bottom {
+  padding-top: 21px;
+  border-top: 1px solid rgba(197, 161, 91, 0.55);
+}
+
+.closing-names {
+  font-size: clamp(30px, 6vw, 39px);
+}
+
+.footer-message {
+  margin: 15px 0 0;
+  color: #987344;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+  .couple-section {
+    padding: 35px 18px 40px;
+  }
+
+  .church-section {
+    padding: 35px 16px 42px;
+  }
+
+  .church-photo {
+    max-height: 280px;
+  }
+
+  .reception-section {
+    padding: 38px 16px 42px;
+  }
+
+  .venue-photo {
+    max-height: 280px;
+  }
+
+  .countdown-section {
+    padding: 30px 16px 36px;
+  }
+
+  .closing-frame {
+    padding: 31px 15px 32px;
+  }
+
+  .closing-heading-row {
+    gap: 12px;
+  }
+
+  .closing-couple-photo {
+    width: 92px;
+    height: 112px;
+  }
+
+  .countdown-grid {
+    gap: 6px;
+  }
+
+  .countdown-item {
+    min-height: 80px;
+  }
+
+  .countdown-item strong {
+    font-size: 25px;
+  }
+
+  .countdown-item span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .bible-verse-card {
+    padding: 19px 13px;
+  }
+
+  .bible-verse-card p {
+    font-size: 19px;
+  }
+
+  .confetti-burst {
+    top: 76px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 340px) {
+  .closing-heading-row {
+    gap: 9px;
+  }
+
+  .closing-couple-photo {
+    width: 78px;
+    height: 100px;
+  }
+
+  .closing-heading h2 {
+    font-size: 22px;
+  }
+
+  .countdown-item strong {
+    font-size: 22px;
+  }
+
+  .countdown-item span {
+    font-size: 6px;
+  }
+}

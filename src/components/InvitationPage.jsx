@@ -5,7 +5,7 @@ import './InvitationPage.css';
 const weddingDate = new Date('2027-01-22T09:30:00+05:30');
 
 const churchMap =
-  'https://www.google.com/maps/search/?api=1&query=Sacred+Heart+Church%2C+9RGF%2BVXJ%2C+Marthandapuram%2C+Pudukkottai%2C+Tamil+Nadu+622001';
+  'https://www.google.com/maps/search/?api=1&query=Sacred+Heart+Church%2C+Pudukkottai%2C+Tamil+Nadu';
 
 const receptionMap =
   'https://maps.app.goo.gl/td7iwwwC8jYS3L3E7';
@@ -25,7 +25,6 @@ function getTimeLeft() {
   };
 }
 
-/* Gold confetti burst below the cross */
 function ConfettiBurst() {
   const particles = Array.from({ length: 48 }, (_, i) => {
     const angle = (i / 48) * Math.PI * 2;
@@ -60,21 +59,24 @@ function ConfettiBurst() {
   );
 }
 
-/* Decorative stars on each page */
 function PageStars() {
   return (
     <div className="page-stars" aria-hidden="true">
-      <span className="star star-one">✦</span>
-      <span className="star star-two">✦</span>
-      <span className="star star-three">✧</span>
+      <span className="star star-one">✧</span>
+      <span className="star star-two">♡</span>
+      <span className="star star-three"></span>
       <span className="star star-four">✦</span>
       <span className="star star-five">✧</span>
-      <span className="star star-six">✦</span>
+      <span className="star star-six">✧</span>
     </div>
   );
 }
 
-function InvitationPage() {
+function InvitationPage({
+  onBackToCover,
+  isMusicOn,
+  onToggleMusic,
+}) {
   const [timeLeft, setTimeLeft] = useState(getTimeLeft);
   const [showConfetti, setShowConfetti] = useState(true);
 
@@ -96,237 +98,268 @@ function InvitationPage() {
 
   return (
     <main className="invitation-page">
+      {/* TOP CONTROLS */}
+      <div className="invitation-toolbar">
+        <button
+          type="button"
+          className="toolbar-button envelope-cover-button"
+          onClick={() => onBackToCover?.()}
+        >
+          <span>✉</span>
+          ENVELOPE COVER
+        </button>
 
-      {/* PAGE 1 - COUPLE INTRODUCTION */}
-      <section className="couple-section">
-        <PageStars />
+      </div>
 
-        <div className="top-cross">✝</div>
+      <div className="invitation-sections">
+        {/* PAGE 1 - COUPLE INTRODUCTION */}
+        <section className="invitation-card couple-section">
+          <PageStars />
 
-        {showConfetti && <ConfettiBurst />}
+          <div className="card-content">
+            <div className="top-cross">✝</div>
 
-        <p className="section-eyebrow">
-          TOGETHER WITH THEIR FAMILIES
-        </p>
+            {showConfetti && <ConfettiBurst />}
 
-        <h1 className="couple-title">
-          Melwin <span>&</span> Arowlisi
-        </h1>
-
-        <p className="couple-subtitle">
-          Joyfully invite you to celebrate their wedding
-        </p>
-
-        <div className="couple-photo-frame">
-          <img
-            src="/images/couple-traditional.PNG"
-            alt="Melwin and Arowlisi"
-            className="couple-photo"
-          />
-        </div>
-
-        <p className="couple-blessing">
-          Two hearts, one love, one beautiful beginning.
-        </p>
-      </section>
-
-      {/* PAGE 2 - CHURCH WEDDING */}
-      <section className="church-section">
-        <PageStars />
-
-        <div className="church-content">
-          <div className="top-cross">✝</div>
-
-          <p className="section-eyebrow">
-            THE SACRED UNION
-          </p>
-
-          <h2 className="section-title">
-            The Wedding Ceremony
-          </h2>
-
-          <div className="gold-divider"></div>
-
-          <div className="church-details">
-            <h3>Sacred Heart Church</h3>
-
-            <p className="location-text">
-              Marthandapuram, Pudukkottai
+            <p className="section-eyebrow">
+              TOGETHER WITH THEIR FAMILIES
             </p>
 
-            <p className="church-address">
-              9RGF+VXJ, Pudukkottai,
-              Tamil Nadu 622001
+            <h1 className="couple-title">
+              MELWIN <span>&</span> AROWLISI
+            </h1>
+
+            <p className="couple-subtitle">
+              Joyfully invite you to celebrate their wedding
             </p>
 
-            <div className="event-date">
-              <span>FRIDAY</span>
-              <strong>22</strong>
-              <span>JANUARY 2027</span>
+            <div className="couple-photo-frame">
+              <img
+                src="/images/couple-traditional.PNG"
+                alt="Melwin and Arowlisi"
+                className="couple-photo"
+              />
             </div>
 
-            <p className="event-time">
-              9:30 AM – 10:30 AM
+            <p className="couple-blessing">
+              Two hearts, one love, one beautiful beginning.
             </p>
           </div>
+        </section>
 
-          <div className="church-photo-frame">
-            <img
-              src="/images/church-exterior.jpeg"
-              alt="Sacred Heart Church, Pudukkottai"
-              className="church-photo"
-            />
+        {/* PAGE 2 - CHURCH CEREMONY */}
+        <section className="invitation-card church-section">
+          <PageStars />
 
-            <div className="church-photo-footer">
-              <p className="venue-caption">
-                JOIN US FOR THE SACRED CELEBRATION
-              </p>
+          <div className="card-content church-content">
+            <div className="top-cross">✝</div>
 
-              <a
-                href={churchMap}
-                target="_blank"
-                rel="noreferrer"
-                className="directions-button"
-              >
-                <span>⌖</span>
-                GET DIRECTIONS
-                <span className="button-arrow">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PAGE 3 - RECEPTION VENUE */}
-      <section className="reception-section">
-        <PageStars />
-
-        <div className="top-cross">✝</div>
-
-        <p className="section-eyebrow">
-          THE CELEBRATION CONTINUES
-        </p>
-
-        <p className="reception-intro">
-          Reception to follow at
-        </p>
-
-        <h2 className="reception-title">
-          MAHARAJ MAHAL
-        </h2>
-
-        <p className="reception-location">
-          PUDUKKOTTAI
-        </p>
-
-        <div className="gold-divider"></div>
-
-        <div className="venue-card">
-          <img
-            src="/images/maharaj-mahal.webp"
-            alt="Maharaj Mahal reception venue"
-            className="venue-photo"
-          />
-
-          <div className="venue-card-content">
-            <p className="venue-caption">
-              WE LOOK FORWARD TO CELEBRATING WITH YOU
+            <p className="section-eyebrow">
+              THE SACRED UNION
             </p>
 
-            <a
-              href={receptionMap}
-              target="_blank"
-              rel="noreferrer"
-              className="directions-button"
-            >
-              <span>⌖</span>
-              GET DIRECTIONS
-              <span className="button-arrow">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* PAGE 4 - COUNTDOWN AND BLESSING */}
-      <section className="countdown-section">
-        <PageStars />
-
-        <div className="closing-frame">
-          <div className="closing-top-ornament">✦</div>
-
-          <div className="closing-heading-row">
-            <img
-              src="/images/couple-wedding.PNG"
-              alt="Melwin and Arowlisi"
-              className="closing-couple-photo"
-            />
-
-            <div className="closing-heading">
-              <p className="section-eyebrow">
-                A NEW CHAPTER BEGINS
-              </p>
-
-              <h2>Until We Say I Do</h2>
-            </div>
-          </div>
-
-          <p className="countdown-intro">
-            Counting down to our special day
-          </p>
-
-          <div className="countdown-grid">
-            <div className="countdown-item">
-              <strong>{timeLeft.days}</strong>
-              <span>DAYS</span>
-            </div>
-
-            <div className="countdown-item">
-              <strong>{String(timeLeft.hours).padStart(2, '0')}</strong>
-              <span>HOURS</span>
-            </div>
-
-            <div className="countdown-item">
-              <strong>{String(timeLeft.minutes).padStart(2, '0')}</strong>
-              <span>MINUTES</span>
-            </div>
-
-            <div className="countdown-item">
-              <strong>{String(timeLeft.seconds).padStart(2, '0')}</strong>
-              <span>SECONDS</span>
-            </div>
-          </div>
-
-          <div className="closing-divider">
-            <span>✦</span>
-          </div>
-
-          <div className="bible-verse-card">
-            <div className="verse-cross">✝</div>
-
-            <p>
-              “Therefore what God has joined together,
-              let no one separate.”
-            </p>
-
-            <span>MATTHEW 19:6</span>
-          </div>
-
-          <p className="closing-message">
-            Your presence and blessings will make our day
-            even more special.
-          </p>
-
-          <div className="closing-bottom">
-            <h2 className="closing-names">
-              Melwin <span>&</span> Arowlisi
+            <h2 className="section-title">
+              The Wedding Ceremony
             </h2>
 
-            <p className="footer-message">
-              WITH LOVE AND BLESSINGS
-            </p>
+            <div className="gold-divider" />
+
+            <div className="church-details">
+              <h3>Sacred Heart Church</h3>
+
+              <p className="location-text">
+                Pudukkottai
+              </p>
+
+              <div className="event-date">
+                <span>FRIDAY</span>
+                <strong>22</strong>
+                <span>JANUARY 2027</span>
+              </div>
+
+              <p className="event-time">
+                9:30 AM – 10:30 AM
+              </p>
+            </div>
+
+            <div className="church-photo-frame">
+              <img
+                src="/images/church-exterior.png"
+                alt="Sacred Heart Church, Pudukkottai"
+                className="church-photo"
+              />
+
+              <div className="church-photo-footer">
+                <p className="venue-caption">
+                  JOIN US FOR THE SACRED CELEBRATION
+                </p>
+
+                <a
+                  href={churchMap}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="directions-button"
+                >
+                  <span>⌖</span>
+                  GET DIRECTIONS
+                  <span className="button-arrow">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* PAGE 3 - RECEPTION */}
+        <section className="invitation-card reception-section">
+          <PageStars />
+
+          <div className="card-content">
+            <div className="top-cross">✝</div>
+
+            <p className="section-eyebrow">
+              THE CELEBRATION CONTINUES
+            </p>
+
+            <p className="reception-intro">
+              Reception to follow at
+            </p>
+
+            <h2 className="reception-title">
+              MAHARAJ MAHAL
+            </h2>
+
+            <p className="reception-location">
+              PUDUKKOTTAI
+            </p>
+
+            <div className="gold-divider" />
+
+            <div className="venue-card">
+              <img
+                src="/images/maharaj-mahal.png"
+                alt="Maharaj Mahal reception venue"
+                className="venue-photo"
+              />
+
+              <div className="venue-card-content">
+                <p className="venue-caption">
+                  WE LOOK FORWARD TO CELEBRATING WITH YOU
+                </p>
+
+                <a
+                  href={receptionMap}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="directions-button"
+                >
+                  <span>⌖</span>
+                  GET DIRECTIONS
+                  <span className="button-arrow">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PAGE 4 - COUNTDOWN */}
+        <section className="invitation-card countdown-section">
+          <PageStars />
+
+          <div className="card-content closing-content">
+            <div className="closing-top-ornament">✝</div>
+
+            <div className="closing-heading-row">
+              <img
+                src="/images/couple-wedding.PNG"
+                alt="Melwin and Arowlisi"
+                className="closing-couple-photo"
+              />
+
+              <div className="closing-heading">
+                <p className="section-eyebrow">
+                  A NEW CHAPTER BEGINS
+                </p>
+
+                <h2>Until We Say I Do</h2>
+              </div>
+            </div>
+
+            <p className="countdown-intro">
+              Counting down to our special day
+            </p>
+
+            <div className="countdown-grid">
+              <div className="countdown-item">
+                <strong>{timeLeft.days}</strong>
+                <span>DAYS</span>
+              </div>
+
+              <div className="countdown-item">
+                <strong>{String(timeLeft.hours).padStart(2, '0')}</strong>
+                <span>HOURS</span>
+              </div>
+
+              <div className="countdown-item">
+                <strong>{String(timeLeft.minutes).padStart(2, '0')}</strong>
+                <span>MINUTES</span>
+              </div>
+
+              <div className="countdown-item">
+                <strong>{String(timeLeft.seconds).padStart(2, '0')}</strong>
+                <span>SECONDS</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PAGE 5 - BIBLE VERSE */}
+        <section className="invitation-card verse-section">
+          <PageStars />
+
+          <div className="card-content verse-content">
+            <div className="verse-cross">✝</div>
+
+            <p className="verse-heading">
+              A BLESSING FOR OUR JOURNEY
+            </p>
+
+            <div className="bible-verse-card">
+              <p>
+                “Therefore what God has joined together,
+                let no one separate.”
+              </p>
+
+              <span>MATTHEW 19:6</span>
+            </div>
+          </div>
+        </section>
+
+        {/* PAGE 6 - CLOSING */}
+        <section className="invitation-card final-section">
+          <PageStars />
+
+          <div className="card-content final-content">
+            <div className="closing-top-ornament">♡</div>
+
+            <p className="closing-message">
+              Your presence and blessings will make our day
+              even more special.
+            </p>
+
+            <div className="closing-bottom">
+              <h2 className="closing-names">
+                MELWIN <span>&</span> AROWLISI
+              </h2>
+
+              <p className="footer-message">
+                WITH LOVE AND BLESSINGS
+              </p>
+            </div>
+
+            <div className="closing-bottom-ornament">♡</div>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

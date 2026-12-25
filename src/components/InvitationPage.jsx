@@ -10,6 +10,72 @@ const churchMap =
 const receptionMap =
   'https://maps.app.goo.gl/td7iwwwC8jYS3L3E7';
 
+function CrossIcon() {
+  return (
+    <svg
+      viewBox="0 0 32 48"
+      width="1em"
+      height="1.5em"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M13 2h6v13h11v6H19v25h-6V21H2v-6h11z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function LocationIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="12"
+        cy="10"
+        r="2.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M7 17 17 7M7 7h10v10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function getTimeLeft() {
   const difference = weddingDate.getTime() - Date.now();
 
@@ -108,7 +174,6 @@ function InvitationPage({
           <span>✉</span>
           ENVELOPE COVER
         </button>
-
       </div>
 
       <div className="invitation-sections">
@@ -117,7 +182,9 @@ function InvitationPage({
           <PageStars />
 
           <div className="card-content">
-            <div className="top-cross">✝</div>
+            <div className="top-cross">
+              <CrossIcon />
+            </div>
 
             {showConfetti && <ConfettiBurst />}
 
@@ -125,8 +192,45 @@ function InvitationPage({
               TOGETHER WITH THEIR FAMILIES
             </p>
 
-            <h1 className="couple-title">
-              MELWIN <span>&</span> AROWLISI
+            {/* TOP NAMES - STACKED, ORIGINAL FONT SIZE */}
+            <h1
+              className="couple-title"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <span
+                style={{
+                  color: 'var(--burgundy)',
+                  fontStyle: 'normal',
+                }}
+              >
+                MELWIN
+              </span>
+
+              <span
+                style={{
+                  color: 'var(--gold)',
+                  fontStyle: 'normal',
+                  lineHeight: 1.05,
+                  margin: '2px 0',
+                }}
+                aria-hidden="true"
+              >
+                ♡
+              </span>
+
+              <span
+                style={{
+                  color: 'var(--burgundy)',
+                  fontStyle: 'normal',
+                }}
+              >
+                AROWLISI
+              </span>
             </h1>
 
             <p className="couple-subtitle">
@@ -152,7 +256,9 @@ function InvitationPage({
           <PageStars />
 
           <div className="card-content church-content">
-            <div className="top-cross">✝</div>
+            <div className="top-cross">
+              <CrossIcon />
+            </div>
 
             <p className="section-eyebrow">
               THE SACRED UNION
@@ -200,9 +306,13 @@ function InvitationPage({
                   rel="noreferrer"
                   className="directions-button"
                 >
-                  <span>⌖</span>
+                  <span>
+                    <LocationIcon />
+                  </span>
                   GET DIRECTIONS
-                  <span className="button-arrow">↗</span>
+                  <span className="button-arrow">
+                    <ArrowIcon />
+                  </span>
                 </a>
               </div>
             </div>
@@ -214,7 +324,9 @@ function InvitationPage({
           <PageStars />
 
           <div className="card-content">
-            <div className="top-cross">✝</div>
+            <div className="top-cross">
+              <CrossIcon />
+            </div>
 
             <p className="section-eyebrow">
               THE CELEBRATION CONTINUES
@@ -252,9 +364,13 @@ function InvitationPage({
                   rel="noreferrer"
                   className="directions-button"
                 >
-                  <span>⌖</span>
+                  <span>
+                    <LocationIcon />
+                  </span>
                   GET DIRECTIONS
-                  <span className="button-arrow">↗</span>
+                  <span className="button-arrow">
+                    <ArrowIcon />
+                  </span>
                 </a>
               </div>
             </div>
@@ -266,7 +382,9 @@ function InvitationPage({
           <PageStars />
 
           <div className="card-content closing-content">
-            <div className="closing-top-ornament">✝</div>
+            <div className="closing-top-ornament">
+              <CrossIcon />
+            </div>
 
             <div className="closing-heading-row">
               <img
@@ -317,7 +435,9 @@ function InvitationPage({
           <PageStars />
 
           <div className="card-content verse-content">
-            <div className="verse-cross">✝</div>
+            <div className="verse-cross">
+              <CrossIcon />
+            </div>
 
             <p className="verse-heading">
               A BLESSING FOR OUR JOURNEY
@@ -347,7 +467,14 @@ function InvitationPage({
             </p>
 
             <div className="closing-bottom">
-              <h2 className="closing-names">
+              {/* BOTTOM NAMES - SINGLE LINE */}
+              <h2
+                className="closing-names"
+                style={{
+                  fontSize: 'clamp(18px, 4.8vw, 30px)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 MELWIN <span>&</span> AROWLISI
               </h2>
 

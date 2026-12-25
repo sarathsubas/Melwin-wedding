@@ -3,6 +3,51 @@ import { useRef, useState } from 'react';
 import './App.css';
 import InvitationPage from './components/InvitationPage';
 
+function CrossIcon() {
+  return (
+    <svg
+      viewBox="0 0 32 48"
+      width="1em"
+      height="1.5em"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M13 2h6v13h11v6H19v25h-6V21H2v-6h11z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function LocationIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="12"
+        cy="10"
+        r="2.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
+
 function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [isMusicOn, setIsMusicOn] = useState(false);
@@ -25,6 +70,54 @@ function App() {
       console.error('Music playback failed:', error);
       setIsMusicOn(false);
     }
+  };
+
+  // Always open the invitation from the top.
+  const openInvitation = () => {
+    setIsOpened(true);
+
+    window.requestAnimationFrame(() => {
+      const html = document.documentElement;
+      const previousScrollBehavior = html.style.scrollBehavior;
+
+      html.style.scrollBehavior = 'auto';
+
+      window.scrollTo(0, 0);
+      html.scrollTop = 0;
+      document.body.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        html.scrollTop = 0;
+        document.body.scrollTop = 0;
+
+        html.style.scrollBehavior = previousScrollBehavior;
+      });
+    });
+  };
+
+  // Return to the envelope cover from any invitation scroll position.
+  const returnToCover = () => {
+    setIsOpened(false);
+
+    window.requestAnimationFrame(() => {
+      const html = document.documentElement;
+      const previousScrollBehavior = html.style.scrollBehavior;
+
+      html.style.scrollBehavior = 'auto';
+
+      window.scrollTo(0, 0);
+      html.scrollTop = 0;
+      document.body.scrollTop = 0;
+
+      window.requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        html.scrollTop = 0;
+        document.body.scrollTop = 0;
+
+        html.style.scrollBehavior = previousScrollBehavior;
+      });
+    });
   };
 
   return (
@@ -52,7 +145,7 @@ function App() {
 
       {isOpened ? (
         <InvitationPage
-          onBackToCover={() => setIsOpened(false)}
+          onBackToCover={returnToCover}
         />
       ) : (
         <main className="welcome-screen">
@@ -61,7 +154,9 @@ function App() {
             <span className="flower flower-top-right">❀</span>
             <span className="flower flower-bottom-left">❀</span>
             <span className="heart-decoration heart-bottom-right">♥</span>
-            <span className="background-cross">✝</span>
+            <span className="background-cross">
+              <CrossIcon />
+            </span>
           </div>
 
           <div className="top-garland" aria-hidden="true">
@@ -85,7 +180,9 @@ function App() {
                 <span>✦</span>
               </div>
 
-              <div className="cross-emblem">✝</div>
+              <div className="cross-emblem">
+                <CrossIcon />
+              </div>
 
               <div className="invitation-label">
                 WEDDING INVITATION
@@ -97,7 +194,7 @@ function App() {
                 cordially invite you to celebrate the wedding of
               </p>
 
-              <h1 className="person-name">Melwin</h1>
+              <h1 className="person-name">MELWIN</h1>
 
               <div className="name-divider">
                 <span>❧</span>
@@ -106,7 +203,7 @@ function App() {
               </div>
 
               <h1 className="person-name second-name">
-                Arowlisi
+                AROWLISI
               </h1>
 
               <div className="wedding-date">
@@ -115,14 +212,16 @@ function App() {
               </div>
 
               <p className="venue">
-                <span>⌖</span>
+                <span>
+                  <LocationIcon />
+                </span>
                 Sacred Heart Church · Pudukkottai
               </p>
 
               <button
                 type="button"
                 className="open-button"
-                onClick={() => setIsOpened(true)}
+                onClick={openInvitation}
               >
                 <span>✧</span>
                 TAP TO OPEN INVITATION
@@ -132,8 +231,6 @@ function App() {
               <p className="card-footer">
                 A NEW JOURNEY · A BEAUTIFUL BEGINNING
               </p>
-
-              
             </div>
           </section>
 
